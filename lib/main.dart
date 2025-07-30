@@ -13,11 +13,12 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Library App',
       theme: ThemeData(
+        scaffoldBackgroundColor: Colors.white,
         fontFamily: 'GoogleFonts.inter().fontFamily',
-        primarySwatch: Colors.indigo,
+        primarySwatch: Colors.blue,
       ),
       home: MainNavigation(),
-      // debugShowCheckedModeBanner: false,
+      debugShowCheckedModeBanner: false,
     );
   }
 }
@@ -40,14 +41,21 @@ class _MainNavigationState extends State<MainNavigation> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: _pages[_selectedIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        onTap: (int index) => setState(() => _selectedIndex = index),
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.explore), label: "Explore"),
-          BottomNavigationBarItem(icon: Icon(Icons.library_music), label: "My Library"),
-        ],
+      bottomNavigationBar: Container(
+        color: const Color(0xFF04324A), // Match BottomNavigationBar background
+        padding: const EdgeInsets.only(top: 8.0),
+        child: BottomNavigationBar(
+          currentIndex: _selectedIndex,
+          backgroundColor: const Color(0xFF04324A), // #04324A
+          selectedItemColor: Colors.green,
+          unselectedItemColor: Colors.white,
+          onTap: (int index) => setState(() => _selectedIndex = index),
+          items: [
+            BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: "Home"),
+            BottomNavigationBarItem(icon: Icon(Icons.explore_outlined), label: "Explore"),
+            BottomNavigationBarItem(icon: Icon(Icons.book_outlined), label: "My Library"),
+          ],
+        ),
       ),
     );
   }
