@@ -50,12 +50,14 @@ class HomeScreen extends StatelessWidget {
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
-                  children: categories
-                      .map((cat) => Padding(
-                            padding: const EdgeInsets.only(right: 8.0),
-                            child: CategoryChip(label: cat.name),
-                          ))
-                      .toList(),
+                  children: categories.map((cat) => Padding(
+                    padding: const EdgeInsets.only(right: 4.0),
+                      child: CategoryChip(
+                        label: cat.name,
+                        color: cat.color,
+                      ),
+                    ))
+                  .toList(),
                 ),
               ),
 
