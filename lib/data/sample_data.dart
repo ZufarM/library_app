@@ -1,5 +1,16 @@
+import 'package:flutter/material.dart';
 import '../models/book_model.dart';
 import '../models/category_model.dart';
+
+final List<Category> categories = [
+  Category(name: 'Society & Culture', color: Colors.lightBlue),
+  Category(name: 'Sex & Relationships', color: Colors.pinkAccent),
+  Category(name: 'Education', color: Colors.purple),
+  Category(name: 'Career & Success', color: Colors.teal),
+  Category(name: 'Economics', color: Colors.orange),
+  Category(name: 'Money & Investments', color: Colors.green),
+  Category(name: 'Health & Nutrition', color: Colors.lightGreen),
+];
 
 final List<Book> popularBooks = [
   Book(
@@ -43,8 +54,18 @@ final List<Book> latestBooks = [
   ),
 ];
 
-final List<Category> categories = [
-  Category(name: 'Society & Culture'),
-  Category(name: 'Sex & Relationships'),
-  Category(name: 'Education'),
+final List<Book> trendingBooks = [
+  Book(
+    title: 'Fourteen Talks by Age Fourteen',
+    author: 'Michelle Icard',
+    duration: 26,
+    image: 'assets/talks.png',
+  ),
+  Book(
+    title: 'Work Won’t Love You Back',
+    author: 'Sarah Jaffe',
+    duration: 30,
+    image: 'assets/work.png',
+  ),
 ];
+

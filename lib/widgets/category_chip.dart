@@ -2,8 +2,12 @@ import 'package:flutter/material.dart';
 
 class CategoryChip extends StatelessWidget {
   final String label;
+  final Color color;
 
-  const CategoryChip({required this.label});
+  const CategoryChip({
+    required this.label,
+    required this.color
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -11,10 +15,19 @@ class CategoryChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       margin: const EdgeInsets.only(right: 8),
       decoration: BoxDecoration(
-        color: Colors.grey[100],
+        color: color.withOpacity(0.15),
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Text(label, style: TextStyle(fontSize: 13)),
+      alignment: Alignment.center,
+      child: Text(
+        label,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w500,
+          color: color,
+        ),
+      ),
     );
   }
 }
