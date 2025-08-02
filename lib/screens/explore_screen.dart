@@ -1,11 +1,53 @@
 import 'package:flutter/material.dart';
+import 'package:library_app/models/book_model.dart';
 import 'package:library_app/screens/book_detail_screen.dart';
 import '../widgets/book_card.dart';
 import '../widgets/category_chip.dart';
 import '../data/sample_data.dart';
 
-class ExploreScreen extends StatelessWidget {
-  const ExploreScreen({Key? key}) : super(key: key);
+class ExploreScreen extends StatefulWidget {
+  @override
+  _ExploreScreenState createState() => _ExploreScreenState();
+}
+
+class _ExploreScreenState extends State<ExploreScreen> {
+  final List<Book> exploreBooks = [...trendingBooks, ...latestBooks, ...popularBooks];
+  List<Book> filteredBooks = [];
+  TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+
+  @override
+  void initState() {
+    super.initState();
+    filteredBooks = List.from(exploreBooks);
+    _searchController.addListener(_onSearchChanged);
+  }
+
+  @override
+  void dispose() {
+    _searchController.removeListener(_onSearchChanged);
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _onSearchChanged() {
+    setState(() {
+      _searchQuery = _searchController.text.trim().toLowerCase();
+      if (_searchQuery.isEmpty) {
+        filteredBooks = List.from(exploreBooks);
+      } else {
+        filteredBooks = exploreBooks.where((book) {
+          return book.title.toLowerCase().contains(_searchQuery) ||
+              book.author.toLowerCase().contains(_searchQuery);
+        }).toList();
+      }
+    });
+  }
+
+  void _onSearchButtonPressed() {
+    FocusScope.of(context).unfocus();
+    _onSearchChanged();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,15 +78,20 @@ class ExploreScreen extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.search, color: Colors.grey[700]),
+                    GestureDetector(
+                      onTap: _onSearchButtonPressed,
+                      child: Icon(Icons.search, color: Colors.grey[700]),
+                    ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: TextField(
+                        controller: _searchController,
                         decoration: InputDecoration(
-                          hintText: "Title, author or topic",
+                          hintText: "Search",
                           hintStyle: TextStyle(color: Colors.grey[600]),
                           border: InputBorder.none,
                         ),
+                        onSubmitted: (_) => _onSearchButtonPressed(),
                       ),
                     ),
                     Container(
@@ -88,30 +135,29 @@ class ExploreScreen extends StatelessWidget {
                   Text("View All", style: TextStyle(color: Colors.blueAccent)),
                 ],
               ),
-              const SizedBox(height: 12),
-              SizedBox(
-                height: 270,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: trendingBooks.length,
-                  itemBuilder: (context, index) {
-                    final book = trendingBooks[index];
-                    return BookCard(
-                      title: book.title,
-                      author: book.author,
-                      duration: book.duration,
-                      imagePath: book.image,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => BookDetailScreen(book: book),
-                          ),
-                        );
-                      },
-                    );
-                  },
-                ),
+              const SizedBox(height: 24),
+              GridView.count(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                crossAxisCount: 3,
+                childAspectRatio: 3 / 6,
+                crossAxisSpacing: 12,
+                children: filteredBooks.map((book) {
+                  return BookCard(
+                    title: book.title,
+                    author: book.author,
+                    duration: book.duration,
+                    imagePath: book.image,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => BookDetailScreen(book: book),
+                        ),
+                      );
+                    },
+                  );
+                }).toList(),
               ),
             ],
           ),
