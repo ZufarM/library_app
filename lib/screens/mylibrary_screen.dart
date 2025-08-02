@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:library_app/screens/book_detail_screen.dart';
 import 'package:library_app/widgets/continue_listening_tile.dart';
 import '../models/book_model.dart';
 import '../data/sample_data.dart';
@@ -41,6 +42,14 @@ class MylibraryScreen extends StatelessWidget {
                     author: book.author,
                     duration: book.duration,
                     imagePath: book.image,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => BookDetailScreen(book: book),
+                        ),
+                      );
+                    },
                   );
                 }).toList(),
               ),

@@ -47,7 +47,7 @@ class _MainNavigationState extends State<MainNavigation> {
         child: BottomNavigationBar(
           currentIndex: _selectedIndex,
           backgroundColor: const Color(0xFF04324A), // #04324A
-          selectedItemColor: Colors.green,
+          selectedItemColor: Colors.greenAccent,
           unselectedItemColor: Colors.white,
           onTap: (int index) => setState(() => _selectedIndex = index),
           items: [

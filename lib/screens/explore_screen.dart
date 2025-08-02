@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:library_app/screens/book_detail_screen.dart';
 import '../widgets/book_card.dart';
 import '../widgets/category_chip.dart';
 import '../data/sample_data.dart';
@@ -84,7 +85,7 @@ class ExploreScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text("Trending", style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
-                  Text("View All", style: TextStyle(color: Colors.indigo)),
+                  Text("View All", style: TextStyle(color: Colors.blueAccent)),
                 ],
               ),
               const SizedBox(height: 12),
@@ -100,6 +101,14 @@ class ExploreScreen extends StatelessWidget {
                       author: book.author,
                       duration: book.duration,
                       imagePath: book.image,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => BookDetailScreen(book: book),
+                          ),
+                        );
+                      },
                     );
                   },
                 ),
