@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:library_app/screens/player_screen.dart';
 import '../models/book_model.dart';
 
 class BookDetailScreen extends StatelessWidget {
@@ -54,6 +55,12 @@ class BookDetailScreen extends StatelessWidget {
                 backgroundColor: Colors.greenAccent,
               ),
               onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => PlayerScreen(book: book),
+                  ),
+                );
               },
               icon: Icon(Icons.play_arrow, color: Colors.black),
               label: Text("Play Now", style: TextStyle(color: Colors.black)),
